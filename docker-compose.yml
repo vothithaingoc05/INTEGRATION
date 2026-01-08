@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  noc-service:                 # Tên định danh service (đặt gì cũng được)
+    image: noc-web             # Tên image của bạn
+    container_name: noc-profile # Tên container (--name)
+    ports:
+      - "8080:80"              # Map cổng 8080 máy bạn -> 80 container
+    restart: always            # Tự bật lại nếu bị crash
+    # platform: linux/amd64    # <--- Chỉ bỏ dấu # ở đầu dòng này nếu bị lỗi "exec format error" hoặc lỗi chip M1
+    volumes:
+      # Sửa dấu chấm "." thành "./Bai1"
+      - ./Bai1:/usr/share/nginx/html

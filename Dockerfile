@@ -1,4 +1,9 @@
 FROM nginx:alpine
 
-COPY Bai1/index.html /usr/share/nginx/html/index.html
-COPY Bai1/BAI1.jpg /usr/share/nginx/html/BAI1.jpg
+# Xoá web mặc định của nginx
+RUN rm -rf /usr/share/nginx/html/*
+
+# Copy toàn bộ thư mục Bai1 vào web root
+COPY Bai1/ /usr/share/nginx/html/
+
+EXPOSE 80
